@@ -1,0 +1,73 @@
+/* stylesheet */
+:root {
+  --brand:#2b6cb0;
+  --dark:#1f2937;
+  --muted:#6b7280;
+  --bg:#f7fafc;
+  --card:#ffffff;
+  --radius:6px;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; padding:0; font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:var(--dark); }
+
+/* Container */
+.container { max-width:1000px; margin:0 auto; padding:16px; }
+
+/* Header & nav */
+header { background:var(--brand); color:white; padding:12px 0; }
+.header-inner { display:flex; align-items:center; justify-content:space-between; }
+.brand { margin:0 12px; font-size:20px; }
+nav ul { margin:0; padding:0; list-style:none; }
+nav ul li { display:inline-block; margin-left:12px; }
+nav a { color:white; text-decoration:none; padding:6px 8px; display:inline-block; border-radius:4px; }
+nav a:hover, nav a:focus { background:rgba(255,255,255,0.12); }
+
+/* Main */
+main { padding:20px 0; }
+h2, h3 { color:var(--dark); }
+p { line-height:1.6; }
+
+/* Float example */
+.float-image { float:left; width:120px; margin:0 12px 12px 0; border-radius:4px; }
+.float-section:after { content:""; display:block; clear:both; }
+
+/* image */
+.simple-image { display:block; max-width:100%; height:auto; border-radius:4px; margin-top:10px; }
+
+/* Skills flexbox container */
+.skills-flex { display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; }
+.skill-card { padding:12px; border-radius:6px; box-shadow:0 1px 2px rgba(16,24,40,0.03); width:100%; }
+@media (min-width:640px) {
+  .skill-card { width:48%; }
+}
+@media (min-width:1000px) {
+  .skill-card { width:30%; }
+}
+
+/* cards  */
+.event-card { background:var(--card); border:1px solid #e6edf3; padding:12px; margin-bottom:12px; border-radius:var(--radius); }
+
+/* Form styles */
+.join-form input[type="text"], .join-form input[type="email"], .join-form select, .join-form textarea {
+  width:100%; max-width:480px; padding:8px; border:1px solid #d1d5db; border-radius:4px; margin-top:6px;
+}
+.join-form label { display:block; margin-top:10px; }
+.join-form input[type="submit"] { margin-top:12px; padding:8px 14px; background:var(--brand); color:white; border:none; border-radius:4px; cursor:pointer; }
+
+/* Footer */
+footer { background:#fff; padding:12px 0; border-top:1px solid #e6edf3; text-align:center; color:var(--muted); }
+
+/* Small screens */
+@media (max-width:480px) {
+  .header-inner { flex-direction:column; align-items:flex-start; gap:8px; }
+  nav ul li { display:block; margin-left:0; margin-right:0; }
+  .float-image { width:100px; }
+}
+
+/* Utilities */
+.center { text-align:center; }
+.muted { color:var(--muted); }
+
+/* Accessibility focus */
+a:focus, button:focus, input:focus, select:focus, textarea:focus { outline:3px solid rgba(59,130,246,0.25); }
